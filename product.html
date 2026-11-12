@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Producto - Easy</title>
+  <meta name="description" content="Encontrá los mejores productos en Easy. Hasta 18 cuotas sin interés." />
+  <link rel="icon" href="images/easy/70762c9e.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Top Banner -->
+  <div class="top-banner">
+    <img src="images/blob/cuotas-banner.gif" alt="3 y 6 cuotas sin interés con Cencopay, Visa y Mastercard" />
+  </div>
+
+  <!-- Partner Brands Bar -->
+  <div class="brands-bar">
+    <ul class="brands-list">
+      <li><img src="images/easy/06c5f8d0.svg" alt="Blaisten" /></li>
+      <li><img src="images/easy/75c05134.svg" alt="Jumbo" /></li>
+      <li><img src="images/easy/3e7eea6a.svg" alt="Disco" /></li>
+      <li><img src="images/easy/64881fb7.svg" alt="Vea" /></li>
+    </ul>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-inner">
+      <button class="mobile-menu-btn" aria-label="Menú" onclick="toggleMobileMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5h16" />
+          <path d="M4 12h16" />
+          <path d="M4 19h16" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="logo-link" aria-label="Easy - Volver al inicio">
+        <img src="images/easy/logo-cyber.webp" alt="Easy Cencosud" />
+      </a>
+
+      <div class="search-box desktop-only">
+        <span class="search-placeholder">¿Qué estás buscando?</span>
+        <button class="search-btn" aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <span class="user-action">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="user-text">¡Hola!<br /><strong>Iniciá sesión</strong></span>
+        </span>
+        <button class="cart-btn" aria-label="Carrito" onclick="toggleCart()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1" />
+            <circle cx="19" cy="21" r="1" />
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+      <div class="search-box">
+        <span class="search-placeholder">¿Qué estás buscando?</span>
+        <button class="search-btn" aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="main-nav desktop-only">
+      <ul>
+        <li><a href="index.html">← Volver al inicio</a></li>
+        <li>Categorías</li>
+        <li>Promociones</li>
+        <li>Hacelo Easy</li>
+        <li>Medios de pago</li>
+        <li>Locales</li>
+      </ul>
+    </nav>
+
+    <!-- Cyber Banner -->
+    <div class="cyber-banner">
+      <p>
+        <span class="cyber-title">CYBER<span class="cyber-yellow">easy</span></span>
+        <span class="cyber-disc">hasta 50%</span>
+        <span class="cyber-free">envíos gratis* con club<span class="cyber-yellow">easy</span></span>
+      </p>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu" onclick="toggleMobileMenu()">
+    <div class="mobile-menu-panel" onclick="event.stopPropagation()">
+      <button class="close-menu" onclick="toggleMobileMenu()">✕</button>
+      <ul>
+        <li><a href="index.html">← Volver al inicio</a></li>
+        <li>Categorías</li>
+        <li>Promociones</li>
+        <li>Hacelo Easy</li>
+        <li>Medios de pago</li>
+        <li>Locales</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()">
+    <div class="cart-sidebar" onclick="event.stopPropagation()">
+      <div class="cart-header">
+        <h2>Tu carrito</h2>
+        <button onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <p class="cart-empty">Tu carrito está vacío</p>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-total">
+          <span>Total:</span>
+          <strong id="cart-total-price">$0</strong>
+        </div>
+        <a href="https://rsgzrq-ur.myshopify.com/checkouts/cn/hWNJ2ytjcNXj6Xi3X4l4LsOX/es-ar/information?_r=AQABNOkkaU6vNr21jSNkbGy8GO99_JeLj4iKJ4FYTZz0rJ81qkcH&preview_theme_id=193614807328"
+          class="btn-primary full-width">Finalizar compra</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Page Container -->
+  <div id="product-page-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="newsletter-section">
+      <div class="newsletter-inner">
+        <div class="newsletter-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+          </svg>
+          <p>Recibí nuestras últimas ofertas y novedades</p>
+        </div>
+        <div class="newsletter-form">
+          <div class="form-row">
+            <input type="email" placeholder="E-mail" />
+            <input type="text" placeholder="DNI" inputmode="numeric" />
+            <button class="btn-secondary">Suscribirme</button>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Acepto los <strong>Términos y Condiciones.</strong>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-grid">
+        <div>
+          <h3>Compra Online</h3>
+          <ul>
+            <li>Registrate</li>
+            <li>Nuestros locales</li>
+            <li>Medios de pago</li>
+            <li>Promociones</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Easy</h3>
+          <ul>
+            <li>Código de ética</li>
+            <li>Club Easy</li>
+            <li>Hacelo Easy</li>
+            <li>Club Easy Pro</li>
+            <li>Servicios e instalaciones</li>
+            <li>Trabajá con nosotros</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ayuda</h3>
+          <ul>
+            <li>Preguntas Frecuentes</li>
+            <li>Defensa al consumidor</li>
+            <li>Términos y condiciones</li>
+            <li>Venta empresa</li>
+            <li>Contactanos</li>
+            <li>Datos Personales</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Más de Cencosud</h3>
+          <ul>
+            <li>Blaisten</li>
+            <li>Jumbo</li>
+            <li>Disco</li>
+            <li>Vea</li>
+            <li>Cencopay</li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <div>
+            <h3>Medios de pago</h3>
+            <div class="footer-payments">
+              <img src="images/easy/fae560c9.svg" alt="Visa" />
+              <img src="images/easy/f490ccf6.svg" alt="Mastercard" />
+              <img src="images/easy/70e97746.svg" alt="Naranja X" />
+              <img src="images/easy/c1d85c75.svg" alt="Cencopay" />
+            </div>
+          </div>
+          <div>
+            <p class="contact-label">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+              </svg>
+              Atención al cliente
+            </p>
+            <p class="contact-phone">0810-999-EASY(3279)</p>
+            <p class="contact-phone">0800-555-0055</p>
+          </div>
+          <button class="btn-outline">Botón de arrepentimiento</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">Copyright © 2026 Cencosud - Easy · Términos y Condiciones · Seguridad y Privacidad</p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="Volver arriba">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script src="reviews.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

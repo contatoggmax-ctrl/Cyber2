@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy | Construcción, Renovación, Deco y Diseño para tu Casa</title>
+  <meta name="description"
+    content="Encontrá todo para construir, renovar y decorar tu casa: muebles, electro, herramientas, baños y cocinas, pisos, jardín y más. Hasta 18 cuotas sin interés." />
+  <link rel="icon" href="images/easy/70762c9e.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Top Banner -->
+  <div class="top-banner">
+    <img src="images/blob/cuotas-banner.gif" alt="3 y 6 cuotas sin interés con Cencopay, Visa y Mastercard" />
+  </div>
+
+  <!-- Partner Brands Bar -->
+  <div class="brands-bar">
+    <ul class="brands-list">
+      <li><img src="images/easy/06c5f8d0.svg" alt="Blaisten" /></li>
+      <li><img src="images/easy/75c05134.svg" alt="Jumbo" /></li>
+      <li><img src="images/easy/3e7eea6a.svg" alt="Disco" /></li>
+      <li><img src="images/easy/64881fb7.svg" alt="Vea" /></li>
+    </ul>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-inner">
+      <button class="mobile-menu-btn" aria-label="Menú" onclick="toggleMobileMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5h16" />
+          <path d="M4 12h16" />
+          <path d="M4 19h16" />
+        </svg>
+      </button>
+
+      <a href="index.html" class="logo-link" aria-label="Easy - Volver al inicio">
+        <img src="images/easy/logo-cyber.webp" alt="Easy Cencosud" />
+      </a>
+
+      <div class="search-box desktop-only">
+        <span class="search-placeholder">¿Qué estás buscando?</span>
+        <button class="search-btn" aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <span class="user-action">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="user-text">¡Hola!<br /><strong>Iniciá sesión</strong></span>
+        </span>
+        <button class="cart-btn" aria-label="Carrito" onclick="toggleCart()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1" />
+            <circle cx="19" cy="21" r="1" />
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="mobile-search">
+      <div class="search-box">
+        <span class="search-placeholder">¿Qué estás buscando?</span>
+        <button class="search-btn" aria-label="Buscar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="main-nav desktop-only">
+      <ul>
+        <li>Categorías</li>
+        <li>Promociones</li>
+        <li>Hacelo Easy</li>
+        <li>Medios de pago</li>
+        <li>Servicios de instalaciones</li>
+        <li>Locales</li>
+      </ul>
+    </nav>
+
+    <!-- Cyber Banner -->
+    <div class="cyber-banner">
+      <p>
+        <span class="cyber-title">CYBER<span class="cyber-yellow">easy</span></span>
+        <span class="cyber-disc">hasta 50%</span>
+        <span class="cyber-free">envíos gratis* con club<span class="cyber-yellow">easy</span></span>
+      </p>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu" onclick="toggleMobileMenu()">
+    <div class="mobile-menu-panel" onclick="event.stopPropagation()">
+      <button class="close-menu" onclick="toggleMobileMenu()">✕</button>
+      <ul>
+        <li>Categorías</li>
+        <li>Promociones</li>
+        <li>Hacelo Easy</li>
+        <li>Medios de pago</li>
+        <li>Servicios de instalaciones</li>
+        <li>Locales</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()">
+    <div class="cart-sidebar" onclick="event.stopPropagation()">
+      <div class="cart-header">
+        <h2>Tu carrito</h2>
+        <button onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <p class="cart-empty">Tu carrito está vacío</p>
+      </div>
+      <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-total">
+          <span>Total:</span>
+          <strong id="cart-total-price">$0</strong>
+        </div>
+        <a href="https://rsgzrq-ur.myshopify.com/checkouts/cn/hWNJ2ytjcNXj6Xi3X4l4LsOX/es-ar/information?_r=AQABNOkkaU6vNr21jSNkbGy8GO99_JeLj4iKJ4FYTZz0rJ81qkcH&preview_theme_id=193614807328"
+          class="btn-primary full-width">Finalizar compra</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Promo Banner -->
+    <div class="promo-top-bar">
+      <img src="images/easy/776b4530.webp" alt="Exclusivo en web y app: Finde Easy 15%, retirá en 24hs." />
+    </div>
+
+    <!-- Hero Carousel -->
+    <section class="hero-carousel" aria-label="Promociones destacadas">
+      <div class="carousel-track" id="hero-track">
+        <div class="carousel-slide">
+          <img src="images/easy/e403cbc0.webp" alt="Finde Easy: 15% en tu compra online" loading="eager" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/11f2a396.webp" alt="Temporada 2027: súper precios" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/c431fe54.webp" alt="Temporada: nuevos planes" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/279758c6.jpg" alt="Hacks & Racks: cuando todo está en orden, todo está bien"
+            loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/ac5a182a.webp" alt="Financiación de octubre" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/ad4dd14a.webp" alt="Exclusivos online" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/a53fd174.png" alt="18 cuotas sin interés" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/4b7dbc4c.png" alt="Cencopay: 24 cuotas sin interés" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/250acb51.webp" alt="Precios por volumen en construcción" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/25b8d11f.jpg" alt="Marca exclusiva M+Design" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/a8df1282.webp" alt="Club Easy: registrate" loading="lazy" />
+        </div>
+        <div class="carousel-slide">
+          <img src="images/easy/2abca9b5.jpg" alt="Ofertas destacadas" loading="lazy" />
+        </div>
+      </div>
+      <button class="carousel-btn prev" onclick="moveCarousel('hero', -1)" aria-label="Anterior">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+      <button class="carousel-btn next" onclick="moveCarousel('hero', 1)" aria-label="Siguiente">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+      <div class="carousel-dots" id="hero-dots"></div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-section" aria-label="Beneficios">
+      <ul class="benefits-list">
+        <li>
+          <div class="payment-icons">
+            <img src="images/easy/fae560c9.svg" alt="Visa" />
+            <img src="images/easy/f490ccf6.svg" alt="Mastercard" />
+            <img src="images/easy/70e97746.svg" alt="Naranja X" />
+            <img src="images/easy/c1d85c75.svg" alt="Cencopay" />
+          </div>
+          <p>Hasta 18 cuotas sin interés</p>
+        </li>
+        <li>
+          <img src="images/easy/8967243f.svg" alt="" />
+          <p>Pedí y retirá mañana en todas las tiendas</p>
+        </li>
+        <li>
+          <img src="images/easy/b560a946.svg" alt="" />
+          <p>Envíos a CABA y GBA en 24 hs</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section: Muebles y más -->
+    <section class="promo-section">
+      <h2>Es el finde para renovar Muebles, Parrillas y más</h2>
+      <div class="promo-grid-5">
+        <div class="promo-img tall"><img src="images/easy/707b11b4.webp" alt="Hasta 30% en Aires Acondicionados"
+            loading="lazy" /></div>
+        <div class="promo-img"><img src="images/easy/ff7b1278.webp" alt="15% en Muebles de exterior" loading="lazy" />
+        </div>
+        <div class="promo-img"><img src="images/easy/5f7de261.webp" alt="15% en parrillas" loading="lazy" /></div>
+        <div class="promo-img"><img src="images/easy/6ae7b07f.webp" alt="15% en Gazebos y más" loading="lazy" /></div>
+        <div class="promo-img tall"><img src="images/easy/169f9fd6.webp" alt="Hasta 30% en Electro Hogar"
+            loading="lazy" /></div>
+      </div>
+      <div class="promo-img wide-banner">
+        <img src="images/easy/c22e9685.webp" alt="15% en Iluminación Exterior" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- Section: Proyectos -->
+    <section class="promo-section">
+      <h2>Todo con 15% dto para tus proyectos</h2>
+      <div class="promo-grid-3">
+        <div class="promo-col">
+          <div class="promo-img"><img src="images/easy/d1f3e327.webp" alt="15% en Pisos" loading="lazy" /></div>
+          <div class="promo-img"><img src="images/easy/3eb7eea0.webp" alt="15% en plomería" loading="lazy" /></div>
+        </div>
+        <div class="promo-img full-col">
+          <img src="images/easy/5213db2a.webp" alt="15% en herramientas" loading="lazy" />
+        </div>
+        <div class="promo-col">
+          <div class="promo-img"><img src="images/easy/f517ef9e.webp" alt="15% en construcción" loading="lazy" /></div>
+          <div class="promo-img"><img src="images/easy/0b780e82.webp" alt="15% en Máquinas y herramientas de jardín"
+              loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+      <h2>Categorías destacadas</h2>
+      <ul class="categories-grid">
+        <li>
+          <span class="cat-icon">
+            <img src="images/blob/cat-muebles.png" alt="" loading="lazy" />
+          </span>
+          <span>Muebles</span>
+        </li>
+        <li>
+          <span class="cat-icon">
+            <img src="images/easy/d1a4bcf2.png" alt="" loading="lazy" />
+          </span>
+          <span>Electro</span>
+        </li>
+        <li>
+          <span class="cat-icon">
+            <img src="images/easy/d9d70519.png" alt="" loading="lazy" />
+          </span>
+          <span>Herramientas</span>
+        </li>
+        <li>
+          <span class="cat-icon">
+            <img src="images/easy/a425116b.png" alt="" loading="lazy" />
+          </span>
+          <span>Baños y Cocinas</span>
+        </li>
+        <li>
+          <span class="cat-icon">
+            <img src="images/easy/d366b18e.png" alt="" loading="lazy" />
+          </span>
+          <span>Construcción y Maderas</span>
+        </li>
+        <li>
+          <span class="cat-icon">
+            <img src="images/easy/882b3810.png" alt="" loading="lazy" />
+          </span>
+          <span>Pisos</span>
+        </li>
+        <li>
+          <span class="cat-icon">
+            <img src="images/blob/cat-jardin.png" alt="" loading="lazy" />
+          </span>
+          <span>Jardín y Aire Libre</span>
+        </li>
+        <li>
+          <span class="cat-icon">
+            <img src="images/easy/b346ac86.png" alt="" loading="lazy" />
+          </span>
+          <span>Aberturas</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section: Muebles scroll -->
+    <section class="promo-section">
+      <h2>Este es el finde para cambiar tus Muebles y más</h2>
+      <ul class="scroll-list">
+        <li>
+          <div class="promo-img"><img src="images/easy/97feaf46.webp" alt="15% en griferías" loading="lazy" /></div>
+        </li>
+        <li>
+          <div class="promo-img"><img src="images/easy/4dfea5fc.webp" alt="15% en Muebles de Baños y Cocinas"
+              loading="lazy" /></div>
+        </li>
+        <li>
+          <div class="promo-img"><img src="images/easy/b6cf324c.webp" alt="15% en Muebles de comedor" loading="lazy" />
+          </div>
+        </li>
+        <li>
+          <div class="promo-img"><img src="images/easy/5497546f.webp" alt="15% en Placares y más" loading="lazy" />
+          </div>
+        </li>
+        <li>
+          <div class="promo-img"><img src="images/easy/c3b60be0.webp" alt="15% en Futones, sillones y más"
+              loading="lazy" /></div>
+        </li>
+      </ul>
+      <div class="promo-img wide-banner mt">
+        <img src="images/easy/ceb8f327.webp" alt="Impermeabilizantes" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- Cencopay Section -->
+    <section class="promo-section" aria-label="Cencopay">
+      <div class="promo-grid-3-equal">
+        <div class="promo-img"><img src="images/blob/cencopay-1.png" alt="Pagar con Cencopay te conviene"
+            loading="lazy" /></div>
+        <div class="promo-img"><img src="images/blob/cencopay-2.png" alt="Sábados y domingos: 24 cuotas sin interés"
+            loading="lazy" /></div>
+        <div class="promo-img"><img src="images/blob/cencopay-3.png" alt="Todos los días: 3 y 6 cuotas sin interés"
+            loading="lazy" /></div>
+      </div>
+    </section>
+
+    <!-- Imperdibles -->
+    <section class="promo-section">
+      <h2>Imperdibles Easy</h2>
+      <div class="promo-grid-2">
+        <div class="promo-img"><img src="images/blob/sherwin-williams.jpg"
+            alt="Sherwin Williams: hasta 40% en productos seleccionados" loading="lazy" /></div>
+        <div class="promo-img"><img src="images/easy/a2368a80.webp" alt="15% en Electricidad y Ferretería"
+            loading="lazy" /></div>
+      </div>
+    </section>
+
+    <!-- Best Plan -->
+    <section class="promo-section">
+      <h2>El mejor plan es aprovechar estas ofertas</h2>
+      <div class="promo-grid-complex">
+        <div class="promo-img span-tall"><img src="images/easy/65e475c4.webp" alt="15% en muebles de oficina"
+            loading="lazy" /></div>
+        <div class="promo-col">
+          <div class="promo-img"><img src="images/easy/6fe63f07.webp" alt="15% en decoración" loading="lazy" /></div>
+          <div class="promo-img"><img src="images/easy/ccfa2e25.webp" alt="15% en Construcción y maderas"
+              loading="lazy" /></div>
+        </div>
+        <div class="promo-col">
+          <div class="promo-img"><img src="images/easy/9eeb1901.webp" alt="15% en Organizadores" loading="lazy" /></div>
+          <div class="promo-img"><img src="images/easy/465a8a9c.webp" alt="15% en Puertas y Ventanas" loading="lazy" />
+          </div>
+        </div>
+        <div class="promo-img span-tall"><img src="images/easy/39f71d33.webp" alt="15% en Cortinas y rollers"
+            loading="lazy" /></div>
+      </div>
+      <div class="promo-grid-2 mt">
+        <div class="promo-img"><img src="images/easy/9ec0eac6.webp" alt="15% en Cajas organizadoras" loading="lazy" />
+        </div>
+        <div class="promo-img"><img src="images/easy/530bb772.webp" alt="Hasta 60% en seleccionados" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section">
+      <h2>Destacados de la semana</h2>
+      <ul class="products-grid" id="featured-products">
+
+        <li>
+          <a href="product.html?id=silla-gamer-marte" class="product-card">
+            <article>
+              <div class="product-img-wrap">
+                <img class="img-primary" src="images/easy/silla/1.jpg"
+                  alt="Silla Gamer Marte 115-125x66x67 Cm Gris/Negro M+Design" loading="lazy" />
+                <img class="img-hover" src="images/easy/silla/2.jpg" alt="" loading="lazy" />
+                <span class="discount-badge">-81%</span>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">M+Design</p>
+                <h3>Silla Gamer Marte 115-125x66x67 Cm Gris/Negro M+Design</h3>
+                <div class="product-price">
+                  <p class="old-price">$159.900</p>
+                  <p class="current-price">$29.900</p>
+                </div>
+              </div>
+            </article>
+          </a>
+        </li>
+
+        <li>
+          <a href="product.html?id=freidora-de-aire-klauben" class="product-card">
+            <article>
+              <div class="product-img-wrap">
+                <img class="img-primary" src="images/easy/freidora/1.webp"
+                  alt="Freidora de Aire Digital 3.7 Lts 1300 W Blanca ARF2200wht Klauben" loading="lazy" />
+                <img class="img-hover" src="images/easy/freidora/2.webp" alt="" loading="lazy" />
+                <span class="discount-badge">-79%</span>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">Klauben</p>
+                <h3>Freidora de Aire Digital 3.7 Lts 1300 W Blanca ARF2200wht Klauben</h3>
+                <div class="product-price">
+                  <p class="old-price">$139.995</p>
+                  <p class="current-price">$29.900</p>
+                </div>
+              </div>
+            </article>
+          </a>
+        </li>
+
+        <li>
+          <a href="product.html?id=set-taladro-percutor-total" class="product-card">
+            <article>
+              <div class="product-img-wrap">
+                <img class="img-primary" src="images/easy/taladro/1.jpg"
+                  alt="Set Taladro Percutor 20V 66Nm Brushless + Herramientas Manuales — 166 Piezas con Maletín"
+                  loading="lazy" />
+                <img class="img-hover" src="images/easy/taladro/2.jpg" alt="" loading="lazy" />
+                <span class="discount-badge">-81%</span>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">Total</p>
+                <h3>Set Taladro Percutor 20V 66Nm Brushless + Herramientas Manuales — 166 Piezas con Maletín</h3>
+                <div class="product-price">
+                  <p class="old-price">$159.900</p>
+                  <p class="current-price">$29.900</p>
+                </div>
+              </div>
+            </article>
+          </a>
+        </li>
+
+        <li>
+          <a href="product.html?id=combo-hidrolavadora-aspiradora-trent" class="product-card">
+            <article>
+              <div class="product-img-wrap">
+                <img class="img-primary" src="images/easy/combo-trent/1.webp"
+                  alt="Combo Hidrolavadora Aspiradora Eléctrica Alta Presión Trent" loading="lazy" />
+                <img class="img-hover" src="images/easy/combo-trent/2.webp" alt="" loading="lazy" />
+                <span class="discount-badge">-80%</span>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">Trent</p>
+                <h3>Combo Hidrolavadora Aspiradora Eléctrica Alta Presión Trent HLT307 + VC19K Amarillo 50Hz</h3>
+                <div class="product-price">
+                  <p class="old-price">$159.900</p>
+                  <p class="current-price">$31.900</p>
+                </div>
+              </div>
+            </article>
+          </a>
+        </li>
+
+        <li>
+          <a href="product.html?id=aire-acondicionado-inverter-philco" class="product-card">
+            <article>
+              <div class="product-img-wrap">
+                <img class="img-primary" src="images/easy/aire-philco/1.webp"
+                  alt="Aire Acondicionado Frio/Calor 3000 Fg Inverter Philco" loading="lazy" />
+                <img class="img-hover" src="images/easy/aire-philco/2.webp" alt="" loading="lazy" />
+                <span class="discount-badge">-93%</span>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">Philco</p>
+                <h3>Aire Acondicionado Frio/Calor 3000 Fg Inverter 3750 W Phin37Ha2An Philco</h3>
+                <div class="product-price">
+                  <p class="old-price">$700.000</p>
+                  <p class="current-price">$49.000</p>
+                </div>
+              </div>
+            </article>
+          </a>
+        </li>
+
+        <li>
+          <div class="product-card">
+            <article>
+              <div class="product-img-wrap">
+                <img class="img-primary" src="images/easy/382954.jpg"
+                  alt="Aire Acondicionado Split Frío/Calor 2752 Fg Inverter Klauben" loading="lazy" />
+              </div>
+              <div class="product-info">
+                <p class="product-brand">Klauben</p>
+                <h3>Aire Acondicionado Split Frío/Calor 2752 Fg Inverter KL11INV-3200FC Klauben</h3>
+                <div class="product-price">
+                  <p class="current-price">$879.995,00</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li>
+          <div class="product-card">
+            <article>
+              <div class="product-img-wrap">
+                <img class="img-primary" src="images/easy/393933.jpg"
+                  alt="Heladera Cíclica 277 Lts Blanca HDR280F50B Drean" loading="lazy" />
+                <span class="discount-badge">-15%</span>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">Drean</p>
+                <h3>Heladera Cíclica 277 Lts Blanca HDR280F50B Drean</h3>
+                <div class="product-price">
+                  <p class="old-price">$749.995,00</p>
+                  <p class="current-price">$637.495,75</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li>
+          <div class="product-card">
+            <article>
+              <div class="product-img-wrap">
+                <img class="img-primary" src="images/easy/394239.jpg" alt="Hidrolavadora GHP 4.50 2500 psi 440l/h"
+                  loading="lazy" />
+                <img class="img-hover" src="images/easy/394240.jpg" alt="" loading="lazy" />
+                <span class="discount-badge">-15%</span>
+              </div>
+              <div class="product-info">
+                <p class="product-brand">Bosch</p>
+                <h3>Hidrolavadora GHP 4.50 2500 psi 440l/h</h3>
+                <div class="product-price">
+                  <p class="old-price">$1.400.050,00</p>
+                  <p class="current-price">$1.190.042,50</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- Super Precios Temporada -->
+    <section class="products-section with-side-img">
+      <h2>Súper precios de Temporada</h2>
+      <div class="products-with-sidebar">
+        <div class="sidebar-img">
+          <img src="images/easy/97748131.webp" alt="Súper precios de temporada" loading="lazy" />
+        </div>
+        <ul class="products-grid">
+          <li>
+            <div class="product-card">
+              <article>
+                <div class="product-img-wrap">
+                  <img class="img-primary" src="images/easy/430332.jpg"
+                    alt="Comedor Aluminio y Textilene 6 Personas Outzen Caleta" loading="lazy" />
+                  <img class="img-hover" src="images/easy/430333.jpg" alt="" loading="lazy" />
+                  <span class="discount-badge">-31%</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Outzen</p>
+                  <h3>Comedor Aluminio y Textilene 6 Personas Outzen Caleta</h3>
+                  <div class="product-price">
+                    <p class="old-price">$1.299.990,00</p>
+                    <p class="current-price">$899.990,00</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+          <li>
+            <div class="product-card">
+              <article>
+                <div class="product-img-wrap">
+                  <img class="img-primary" src="images/easy/410173.jpg"
+                    alt="Set Living Acacia y Mimbre 4 Personas Lapas Outzen" loading="lazy" />
+                  <img class="img-hover" src="images/easy/410174.jpg" alt="" loading="lazy" />
+                  <span class="discount-badge">-27%</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Outzen</p>
+                  <h3>Set Living Acacia y Mimbre 4 Personas Lapas Outzen</h3>
+                  <div class="product-price">
+                    <p class="old-price">$3.699.990,00</p>
+                    <p class="current-price">$2.699.990,00</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+          <li>
+            <div class="product-card">
+              <article>
+                <div class="product-img-wrap">
+                  <img class="img-primary" src="images/easy/310968.jpg" alt="Sombrilla de Aluminio 3 Mts Crudo Outzen"
+                    loading="lazy" />
+                  <span class="discount-badge">-30%</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Outzen</p>
+                  <h3>Sombrilla de Aluminio 3 Mts Crudo Outzen</h3>
+                  <div class="product-price">
+                    <p class="old-price">$199.990,00</p>
+                    <p class="current-price">$139.990,00</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+          <li>
+            <div class="product-card">
+              <article>
+                <div class="product-img-wrap">
+                  <img class="img-primary" src="images/easy/406993.jpg"
+                    alt="Aire Acondicionado Split ON-OFF 3200 Fc KLAUBEN" loading="lazy" />
+                  <img class="img-hover" src="images/easy/406994.jpg" alt="" loading="lazy" />
+                  <span class="discount-badge">-13%</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Klauben</p>
+                  <h3>Aire Acondicionado Split ON-OFF 3200 Fc KLAUBEN</h3>
+                  <div class="product-price">
+                    <p class="old-price">$799.995,00</p>
+                    <p class="current-price">$699.995,00</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Nuevos Productos -->
+    <section class="products-section with-side-img">
+      <h2>Los recién llegados ya quieren ir a tu casa</h2>
+      <div class="products-with-sidebar">
+        <div class="sidebar-img">
+          <img src="images/easy/8a768615.webp" alt="Nuevos productos" loading="lazy" />
+        </div>
+        <ul class="products-grid">
+          <li>
+            <div class="product-card">
+              <article>
+                <div class="product-img-wrap">
+                  <img class="img-primary" src="images/easy/412827.jpg" alt="Set Living Acacia 4 Personas Outzen Tarumá"
+                    loading="lazy" />
+                  <img class="img-hover" src="images/easy/412828.jpg" alt="" loading="lazy" />
+                  <span class="discount-badge">-40%</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Outzen</p>
+                  <h3>Set Living Acacia 4 Personas Outzen Tarumá</h3>
+                  <div class="product-price">
+                    <p class="old-price">$3.499.990,00</p>
+                    <p class="current-price">$2.099.994,00</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+          <li>
+            <div class="product-card">
+              <article>
+                <div class="product-img-wrap">
+                  <img class="img-primary" src="images/easy/426383.jpg"
+                    alt="Parrilla carbón Plegable Triangular Beef Maker" loading="lazy" />
+                  <img class="img-hover" src="images/easy/426384.jpg" alt="" loading="lazy" />
+                  <span class="discount-badge">-15%</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Beef Maker</p>
+                  <h3>Parrilla carbón Plegable Triangular Beef Maker</h3>
+                  <div class="product-price">
+                    <p class="old-price">$54.990,00</p>
+                    <p class="current-price">$46.741,50</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+          <li>
+            <div class="product-card">
+              <article>
+                <div class="product-img-wrap">
+                  <img class="img-primary" src="images/easy/424345.jpg" alt="Sillón Ejecutivo Michigan Beige"
+                    loading="lazy" />
+                  <span class="discount-badge">-30%</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">M+Design</p>
+                  <h3>Sillón Ejecutivo Michigan Beige</h3>
+                  <div class="product-price">
+                    <p class="old-price">$259.000</p>
+                    <p class="current-price">$181.300</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+          <li>
+            <div class="product-card">
+              <article>
+                <div class="product-img-wrap">
+                  <img class="img-primary" src="images/easy/430332.jpg" alt="Comedor Aluminio y Textilene 6 Personas"
+                    loading="lazy" />
+                  <span class="discount-badge">-31%</span>
+                </div>
+                <div class="product-info">
+                  <p class="product-brand">Outzen</p>
+                  <h3>Comedor Aluminio y Textilene 6 Personas Outzen</h3>
+                  <div class="product-price">
+                    <p class="old-price">$1.299.990,00</p>
+                    <p class="current-price">$899.990,00</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <!-- Newsletter -->
+    <div class="newsletter-section">
+      <div class="newsletter-inner">
+        <div class="newsletter-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+          </svg>
+          <p>Recibí nuestras últimas ofertas y novedades</p>
+        </div>
+        <div class="newsletter-form">
+          <div class="form-row">
+            <input type="email" id="nl-email" placeholder="E-mail" />
+            <input type="text" id="nl-dni" placeholder="DNI" inputmode="numeric" />
+            <button class="btn-secondary">Suscribirme</button>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" /> Acepto los <strong>Términos y Condiciones.</strong>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Links -->
+    <div class="footer-links">
+      <div class="footer-grid">
+        <div>
+          <h3>Compra Online</h3>
+          <ul>
+            <li>Registrate</li>
+            <li>Nuestros locales</li>
+            <li>Medios de pago</li>
+            <li>Promociones</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Easy</h3>
+          <ul>
+            <li>Código de ética</li>
+            <li>Club Easy</li>
+            <li>Hacelo Easy</li>
+            <li>Club Easy Pro</li>
+            <li>Servicios e instalaciones</li>
+            <li>Trabajá con nosotros</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ayuda</h3>
+          <ul>
+            <li>Preguntas Frecuentes</li>
+            <li>Defensa al consumidor</li>
+            <li>Términos y condiciones</li>
+            <li>Venta empresa</li>
+            <li>Contactanos</li>
+            <li>Datos Personales</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Más de Cencosud</h3>
+          <ul>
+            <li>Blaisten</li>
+            <li>Jumbo</li>
+            <li>Disco</li>
+            <li>Vea</li>
+            <li>Cencopay</li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <div>
+            <h3>Medios de pago</h3>
+            <div class="footer-payments">
+              <img src="images/easy/fae560c9.svg" alt="Visa" />
+              <img src="images/easy/f490ccf6.svg" alt="Mastercard" />
+              <img src="images/easy/70e97746.svg" alt="Naranja X" />
+              <img src="images/easy/c1d85c75.svg" alt="Cencopay" />
+            </div>
+          </div>
+          <div>
+            <p class="contact-label">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+              </svg>
+              Atención al cliente
+            </p>
+            <p class="contact-phone">0810-999-EASY(3279)</p>
+            <p class="contact-phone">0800-555-0055</p>
+          </div>
+          <button class="btn-outline">Botón de arrepentimiento</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copy">Copyright © 2026 Cencosud - Easy · Términos y Condiciones · Seguridad y Privacidad</p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="Volver arriba">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
