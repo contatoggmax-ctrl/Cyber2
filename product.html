@@ -67,15 +67,6 @@
           </svg>
           <span class="user-text">¡Hola!<br /><strong>Iniciá sesión</strong></span>
         </span>
-        <button class="cart-btn" aria-label="Carrito" onclick="toggleCart()">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="8" cy="21" r="1" />
-            <circle cx="19" cy="21" r="1" />
-            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-          </svg>
-          <span class="cart-badge" id="cart-count">0</span>
-        </button>
       </div>
     </div>
 
@@ -127,27 +118,6 @@
         <li>Medios de pago</li>
         <li>Locales</li>
       </ul>
-    </div>
-  </div>
-
-  <!-- Cart Sidebar -->
-  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()">
-    <div class="cart-sidebar" onclick="event.stopPropagation()">
-      <div class="cart-header">
-        <h2>Tu carrito</h2>
-        <button onclick="toggleCart()">✕</button>
-      </div>
-      <div class="cart-items" id="cart-items">
-        <p class="cart-empty">Tu carrito está vacío</p>
-      </div>
-      <div class="cart-footer" id="cart-footer" style="display:none">
-        <div class="cart-total">
-          <span>Total:</span>
-          <strong id="cart-total-price">$0</strong>
-        </div>
-        <a href="https://cybereasy.shop/checkouts/cn/hWNJ36XgDt3OXpUGcQWFZGQU/es-ar/information?_r=AQABDZNqdEe_OyLuZdfto5GjJoOTokY96QAsaRpsvjVJ1BIcxlGF"
-          class="btn-primary full-width">Finalizar compra</a>
-      </div>
     </div>
   </div>
 

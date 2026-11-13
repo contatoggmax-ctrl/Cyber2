@@ -2,84 +2,6 @@
 //  CYBER EASY - App Logic
 // =========================================
 
-// --- Cart State ---
-let cart = JSON.parse(localStorage.getItem('cyberCart') || '[]');
-
-function saveCart() {
-  localStorage.setItem('cyberCart', JSON.stringify(cart));
-}
-
-function updateCartUI() {
-  const countEl = document.getElementById('cart-count');
-  const itemsEl = document.getElementById('cart-items');
-  const footerEl = document.getElementById('cart-footer');
-  const totalEl = document.getElementById('cart-total-price');
-
-  if (!countEl) return;
-
-  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-
-  countEl.textContent = totalItems;
-  if (totalItems > 0) {
-    countEl.classList.add('visible');
-  } else {
-    countEl.classList.remove('visible');
-  }
-
-  if (!itemsEl) return;
-
-  if (cart.length === 0) {
-    itemsEl.innerHTML = '<p class="cart-empty">Tu carrito está vacío</p>';
-    if (footerEl) footerEl.style.display = 'none';
-    return;
-  }
-
-  if (footerEl) footerEl.style.display = 'block';
-
-  itemsEl.innerHTML = cart.map((item, idx) => `
-    <div class="cart-item">
-      <img src="${item.img}" alt="${item.name}" />
-      <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-price">${item.price}</div>
-        <span class="cart-item-remove" onclick="removeFromCart(${idx})">Eliminar</span>
-      </div>
-    </div>
-  `).join('');
-
-  if (totalEl) {
-    const total = cart.reduce((s, i) => {
-      const n = parseFloat(i.price.replace(/[^0-9,]/g, '').replace(',', '.')) || 0;
-      return s + n * i.qty;
-    }, 0);
-    totalEl.textContent = '$' + total.toLocaleString('es-AR', { maximumFractionDigits: 2 });
-  }
-}
-
-function addToCart(id, name, price, img) {
-  const existing = cart.find(i => i.id === id);
-  if (existing) {
-    existing.qty++;
-  } else {
-    cart.push({ id, name, price, img, qty: 1 });
-  }
-  saveCart();
-  updateCartUI();
-
-}
-
-function removeFromCart(idx) {
-  cart.splice(idx, 1);
-  saveCart();
-  updateCartUI();
-}
-
-// --- Cart Toggle ---
-function toggleCart() {
-  const overlay = document.getElementById('cart-overlay');
-  if (overlay) overlay.classList.toggle('open');
-}
-
 // --- Mobile Menu ---
 function toggleMobileMenu() {
   const menu = document.getElementById('mobile-menu');
@@ -268,14 +190,10 @@ function renderProductPage(p) {
               <button type="button" class="qty-btn" onclick="changeQty(1)" aria-label="Aumentar cantidad">+</button>
             </div>
 
-            <button class="btn-buy" onclick="buyNow('${p.id}', '${p.name.replace(/'/g, "\\'")}', '${p.price}', '${p.images[0]}')">
+            <button class="btn-buy" onclick="buyNow('${p.id}')">
               Comprar ahora
             </button>
 
-            <button class="btn-add-cart" onclick="addToCartFromPage('${p.id}', '${p.name.replace(/'/g, "\\'")}', '${p.price}', '${p.images[0]}')">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-              Agregar al carrito
-            </button>
 
             <div class="delivery-info">
               <p class="delivery-title">Entrega</p>
@@ -345,7 +263,30 @@ function renderProductPage(p) {
             </details>
           </div>
           ` : ''}
+          ${(p.extraSections || []).map(sec => `
+          <div class="accordion-item">
+            <details>
+              <summary>
+                <h2>${sec.title}</h2>
+                <svg class="chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="accordion-content">
+                <div class="specs-table">
+                  ${sec.rows.map(r => `
+                    <div class="spec-row">
+                      <span class="spec-label">${r.label}</span>
+                      <span class="spec-value">${r.value}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </details>
+          </div>
+          `).join('')}
         </div>
+
+        <!-- Compare -->
+        ${p.compare ? renderCompare(p) : ''}
 
         <!-- Reviews -->
         ${typeof renderReviews === 'function' ? renderReviews(p.id) : ''}
@@ -365,7 +306,6 @@ function renderProductPage(p) {
                 ${r.discount ? `<span class="rec-badge"><span>-${r.discount}%</span></span>` : '<span class="rec-badge"></span>'}
                 <span class="rec-price">${r.price}</span>
                 ${r.oldPrice ? `<span class="rec-old">${r.oldPrice}</span>` : ''}
-                <button class="rec-add-btn" onclick="addToCart('${r.id}', '${r.name.replace(/'/g, "\\'")}', '${r.price}', '${r.img}')">Agregar al carrito</button>
               </li>
             `).join('')}
           </ul>
@@ -383,10 +323,7 @@ function renderProductPage(p) {
           <span class="sticky-buy-name">${p.name}</span>
           <span class="sticky-buy-price">${p.price}${p.discount ? ` <em>-${p.discount}%</em>` : ''}</span>
         </div>
-        <button class="sticky-buy-cart" aria-label="Agregar al carrito" onclick="addToCartFromPage('${p.id}', '${p.name.replace(/'/g, "\\'")}', '${p.price}', '${p.images[0]}')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
-        </button>
-        <button class="btn-buy sticky-buy-btn" onclick="buyNow('${p.id}', '${p.name.replace(/'/g, "\\'")}', '${p.price}', '${p.images[0]}')">Comprar ahora</button>
+        <button class="btn-buy sticky-buy-btn" onclick="buyNow('${p.id}')">Comprar ahora</button>
       </div>
     </div>
   `;
@@ -402,6 +339,41 @@ function renderProductPage(p) {
       nameLong.style.display = 'inline';
     }
   }
+}
+
+function renderCompare(p) {
+  const cols = [
+    { img: p.images[0], brand: p.brand, name: p.name, discount: p.discount, price: p.price, oldPrice: p.oldPrice, self: true },
+    ...p.compare.products,
+  ];
+  const cell = c => `
+    <th scope="col" class="compare-col">
+      <div class="compare-product-cell">
+        <div class="compare-product-img-wrap">
+          <img src="${c.img}" alt="${c.name}" loading="lazy" />
+          ${c.self ? '<span class="this-product-badge">Tu producto</span>' : ''}
+        </div>
+        <span class="compare-brand">${c.brand}</span>
+        <span class="compare-name">${c.name}</span>
+        ${c.discount ? `<span class="compare-badge">-${c.discount}%</span>` : ''}
+        <span class="compare-price">${c.price}</span>
+        ${c.oldPrice ? `<span class="compare-old">${c.oldPrice}</span>` : ''}
+      </div>
+    </th>`;
+  return `
+    <section class="compare-section" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="compare-title">Compará con productos similares</h2>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr><th aria-label="Característica"></th>${cols.map(cell).join('')}</tr></thead>
+          <tbody>
+            ${p.compare.rows.map(r => `
+              <tr><th scope="row">${r.label}</th>${r.values.map(v => `<td>${v}</td>`).join('')}</tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>`;
 }
 
 function initStickyBuy() {
@@ -437,9 +409,13 @@ function selectImg(idx, src) {
   currentImgIndex = idx;
 }
 
-function buyNow(id, name, price, img) {
-  addToCart(id, name, price, img);
-  toggleCart();
+const DEFAULT_CHECKOUT_URL = 'https://cybereasy.shop/checkouts/cn/hWNJ36XgDt3OXpUGcQWFZGQU/es-ar/information?_r=AQABDZNqdEe_OyLuZdfto5GjJoOTokY96QAsaRpsvjVJ1BIcxlGF';
+
+function buyNow(id) {
+  const p = PRODUCTS[id];
+  let url = (p && p.checkoutUrl) || DEFAULT_CHECKOUT_URL;
+  if (p && p.checkoutUrl) url = url.replace(/:\d+$/, ':' + qty);
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 
@@ -609,7 +585,10 @@ const PRODUCTS = {
     images: [
       'images/easy/taladro/1.jpg',
       'images/easy/taladro/2.jpg',
+      'images/easy/taladro/3.jpg',
+      'images/easy/taladro/4.jpg',
     ],
+    checkoutUrl: 'https://easypagoseguro.online/cart/49985117847790:1',
     description: `
       <div>
         <h3 style="margin-bottom:4px;font-weight:600;color:#1a1a1a">Set Taladro Percutor 20V Total</h3>
@@ -625,6 +604,11 @@ const PRODUCTS = {
           <li>Maletín de transporte resistente con organizador interior.</li>
         </ul>
       </div>
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+        <h3 style="font-weight:600;color:#1a1a1a">Por qué nos gusta el Set Taladro Percutor 20V Brushless 166 Piezas</h3>
+        <p>Además del taladro, el maletín trae martillo, alicates, llaves, destornilladores, cinta métrica, brocas para mampostería, madera y metal, puntas, dados, tornillos y tacos: todo organizado y listo para usar. Ideal para carpintería, electricidad, reparaciones del hogar y bricolaje.</p>
+        <p>Hacé ahora tu compra con retiro en el punto de entrega más próximo o envío a domicilio.</p>
+      </div>
     `,
     specs: [
       { label: 'Voltaje', value: '20V' },
@@ -634,6 +618,44 @@ const PRODUCTS = {
       { label: 'Cantidad de piezas', value: '166' },
       { label: 'Incluye batería', value: 'Sí (x2)' },
     ],
+    extraSections: [
+      { title: 'Rendimiento', rows: [
+        { label: 'Torque', value: '66 Nm' },
+        { label: 'Velocidades', value: '0-500 / 0-2000 RPM' },
+        { label: 'Impactos', value: 'Hasta 30.000 impactos/min' },
+        { label: 'Selector de torque', value: '22+1+1' },
+        { label: 'Mandril', value: '13 mm sin llave' },
+      ]},
+      { title: 'Batería', rows: [
+        { label: 'Tipo', value: 'Litio' },
+        { label: 'Voltaje', value: '20V' },
+        { label: 'Capacidad', value: '2.0Ah' },
+        { label: 'Indicador de carga', value: 'Sí' },
+      ]},
+      { title: 'Contenido del Maletín', rows: [
+        { label: 'Herramientas manuales', value: 'Martillo, alicates, llaves, destornilladores, cinta métrica' },
+        { label: 'Accesorios', value: 'Brocas para mampostería, madera y metal, puntas, dados, tornillos y tacos' },
+      ]},
+      { title: 'Otras Características', rows: [
+        { label: 'Marca', value: 'Total' },
+        { label: 'Luz LED', value: 'Sí' },
+        { label: 'Uso recomendado', value: 'Carpintería, electricidad, hogar y bricolaje' },
+      ]},
+    ],
+    compare: {
+      products: [
+        { img: 'images/easy/322717.jpg', brand: 'Robust', name: 'Set 3 Maletines de Aluminio 73x38x36 Cm Reforzados Robust', discount: 15, price: '$259.080', oldPrice: '$304.800' },
+        { img: 'images/easy/394239.jpg', brand: 'Bosch', name: 'Hidrolavadora GHP 4.50 2500 psi 440l/h', discount: 15, price: '$1.190.042,50', oldPrice: '$1.400.050' },
+      ],
+      rows: [
+        { label: 'Tipo de Producto', values: ['Set de Herramientas', 'Maletines', 'Hidrolavadoras'] },
+        { label: 'Piezas', values: ['166', '-', '-'] },
+        { label: 'Voltaje', values: ['20V', '-', '-'] },
+        { label: 'Torque', values: ['66 Nm', '-', '-'] },
+        { label: 'Motor', values: ['Brushless', '-', '-'] },
+        { label: 'Batería', values: ['Litio 2.0Ah', '-', '-'] },
+        { label: 'Maletín', values: ['Sí', 'Sí', '-'] },
+      ] },
     related: [
       {
         id: 'combo-trent',
@@ -753,7 +775,6 @@ const PRODUCTS = {
 //  INIT
 // =========================================
 document.addEventListener('DOMContentLoaded', () => {
-  updateCartUI();
   initCarousel('hero');
   initBackToTop();
   initProductPage();
