@@ -365,10 +365,11 @@ function renderCompare(p) {
       <h2 id="compare-title" class="compare-title">Compará con productos similares</h2>
       <div class="compare-wrap">
         <table class="compare-table">
-          <thead><tr><th aria-label="Característica"></th>${cols.map(cell).join('')}</tr></thead>
+          <thead><tr>${cols.map(cell).join('')}</tr></thead>
           <tbody>
             ${p.compare.rows.map(r => `
-              <tr><th scope="row">${r.label}</th>${r.values.map(v => `<td>${v}</td>`).join('')}</tr>
+              <tr class="compare-label-row"><th scope="rowgroup" colspan="${cols.length}">${r.label}</th></tr>
+              <tr class="compare-values-row">${r.values.map(v => `<td>${v}</td>`).join('')}</tr>
             `).join('')}
           </tbody>
         </table>

@@ -1779,3 +1779,49 @@ details summary { padding: 12px 14px; }
   .compare-price { font-size: 11.5px; }
   .compare-old { font-size: 9.5px; }
 }
+
+/* Compare — célula de canto (cabeçalho das características) */
+.compare-table thead th.compare-corner {
+  vertical-align: bottom;
+  text-align: left;
+  padding: 0 8px 12px;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+}
+.compare-corner span {
+  display: block;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--primary);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+@media (max-width: 767px) {
+  .compare-table thead th.compare-corner { width: 21%; padding: 0 3px 8px; font-size: 9.5px; }
+  .compare-corner span { letter-spacing: 0; word-break: break-word; }
+}
+
+/* Compare — layout sem coluna de rótulos (rótulo acima dos valores) */
+.compare-table tbody tr:nth-child(odd) { background: transparent; }
+.compare-table th.compare-col { width: 33.333%; }
+.compare-table .compare-label-row th {
+  background: var(--secondary);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+}
+.compare-table .compare-values-row td { padding: 10px 6px; color: var(--fg); font-weight: 500; }
+.compare-table .compare-values-row td:first-child { color: var(--primary); font-weight: 700; }
+@media (max-width: 767px) {
+  .compare-table th.compare-col { width: 33.333%; padding: 0 4px 8px; }
+  .compare-table .compare-label-row th { font-size: 10px; padding: 5px 4px; }
+  .compare-table .compare-values-row td { font-size: 11.5px; padding: 8px 4px; }
+  .compare-product-img-wrap img { width: 76px; height: 76px; }
+  .compare-name { font-size: 10.5px; }
+  .compare-price { font-size: 12.5px; }
+}
