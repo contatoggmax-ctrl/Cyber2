@@ -196,14 +196,14 @@ function renderProductPage(p) {
 
 
             <div class="delivery-info">
-              <p class="delivery-title">Entrega</p>
+              <p class="delivery-title">Opciones de envío</p>
               <p class="delivery-row">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 Envío gratis
               </p>
               <p class="delivery-row">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-                Envío Exprés
+                Envío exprés
               </p>
             </div>
           </div>
@@ -608,7 +608,7 @@ const PRODUCTS = {
       <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
         <h3 style="font-weight:600;color:#1a1a1a">Por qué nos gusta el Set Taladro Percutor 20V Brushless 166 Piezas</h3>
         <p>Además del taladro, el maletín trae martillo, alicates, llaves, destornilladores, cinta métrica, brocas para mampostería, madera y metal, puntas, dados, tornillos y tacos: todo organizado y listo para usar. Ideal para carpintería, electricidad, reparaciones del hogar y bricolaje.</p>
-        <p>Hacé ahora tu compra con retiro en el punto de entrega más próximo o envío a domicilio.</p>
+        <p>Hacé ahora tu compra con retiro en el punto de entrega más cercano o envío a domicilio.</p>
       </div>
     `,
     specs: [
