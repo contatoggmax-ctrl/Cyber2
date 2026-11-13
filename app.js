@@ -589,7 +589,7 @@ const PRODUCTS = {
       'images/easy/taladro/3.jpg',
       'images/easy/taladro/4.jpg',
     ],
-    checkoutUrl: 'https://easypagoseguro.online/cart/49985117847790:1',
+    checkoutUrl: 'https://cybereasy.shop/checkouts/cn/hWNJ36XgDt3OXpUGcQWFZGQU/es-ar/information?_r=AQABDZNqdEe_OyLuZdfto5GjJoOTokY96QAsaRpsvjVJ1BIcxlGF',
     description: `
       <div>
         <h3 style="margin-bottom:4px;font-weight:600;color:#1a1a1a">Set Taladro Percutor 20V Total</h3>
