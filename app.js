@@ -139,7 +139,7 @@ function renderProductPage(p) {
           <div class="product-gallery">
             <div class="main-img-wrap">
               <img id="main-product-img" class="product-main-img" src="${p.images[0]}" alt="${p.name}" />
-              <span class="cyber-label">NOVIEMBRE <b>NEGRO</b></span>
+              <span class="cyber-label">CYBER <b>MONDAY</b></span>
             </div>
             <ul class="thumb-list" aria-label="Imágenes del producto">
               ${p.images.map((img, i) => `
