@@ -410,7 +410,7 @@ function selectImg(idx, src) {
   currentImgIndex = idx;
 }
 
-const DEFAULT_CHECKOUT_URL = 'https://cybereasyseguro.online/checkouts/cn/hWNJgxprFb7acN0L1DlhI4zh/es-ar/information?_r=AQABuyRjOwESzJ1CFtzHbiGRSfA6QLKlGUa4W49zp7f4ByX4HBx5';
+const DEFAULT_CHECKOUT_URL = 'https://cybereasy.shop/checkouts/cn/hWNJkrVmNW9Tg3200fzp8giX/es-ar/information?_r=AQABk_QLKMZOAM0cKIXHuHHeTOk-XlmIPf2jTdSv9DxpeIlLVz2N&preview_theme_id=193614807328';
 
 function buyNow(id) {
   const p = PRODUCTS[id];
@@ -589,7 +589,7 @@ const PRODUCTS = {
       'images/easy/taladro/3.jpg',
       'images/easy/taladro/4.jpg',
     ],
-    checkoutUrl: 'https://cybereasyseguro.online/checkouts/cn/hWNJgxprFb7acN0L1DlhI4zh/es-ar/information?_r=AQABuyRjOwESzJ1CFtzHbiGRSfA6QLKlGUa4W49zp7f4ByX4HBx5',
+    checkoutUrl: 'https://cybereasy.shop/checkouts/cn/hWNJkrVmNW9Tg3200fzp8giX/es-ar/information?_r=AQABk_QLKMZOAM0cKIXHuHHeTOk-XlmIPf2jTdSv9DxpeIlLVz2N&preview_theme_id=193614807328',
     description: `
       <div>
         <h3 style="margin-bottom:4px;font-weight:600;color:#1a1a1a">Set Taladro Percutor 20V Total</h3>
