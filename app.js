@@ -117,6 +117,7 @@ function renderProductPage(p) {
   const container = document.getElementById('product-page-container');
   if (!container) return;
   const soldPct = Math.min(96, Math.max(55, 100 - (p.stockPct || 35)));
+  const rev = (typeof REVIEWS !== 'undefined' && REVIEWS[p.id]) ? REVIEWS[p.id] : null;
 
   container.innerHTML = `
     <div class="product-page-bg">
@@ -156,7 +157,16 @@ function renderProductPage(p) {
           <!-- Buy Box -->
           <div class="product-buybox">
             <div>
-              <p class="buybox-brand">${p.brand}</p>
+              <div class="buybox-brand-row">
+                <p class="buybox-brand">${p.brand}</p>
+                ${rev ? `
+                  <a href="#opiniones" class="buybox-rating" onclick="scrollToReviews(event)" aria-label="Ver ${rev.totalRatings} opiniones, promedio ${rev.average} de 5">
+                    <span class="buybox-rating-score">${rev.average.toFixed(1)}</span>
+                    ${typeof rvStars === 'function' ? rvStars(rev.average, 13) : ''}
+                    <span class="buybox-rating-count">(${rev.totalRatings} opiniones)</span>
+                  </a>
+                ` : ''}
+              </div>
               <h1 class="buybox-title">${p.name}</h1>
               <p class="buybox-sku">SKU: ${p.sku}</p>
             </div>
@@ -417,6 +427,16 @@ function selectImg(idx, src) {
 
 const DEFAULT_CHECKOUT_URL = 'https://cybereasy.shop/checkouts/cn/hWNJkrVmNW9Tg3200fzp8giX/es-ar/information?_r=AQABk_QLKMZOAM0cKIXHuHHeTOk-XlmIPf2jTdSv9DxpeIlLVz2N&preview_theme_id=193614807328';
 
+function scrollToReviews(e) {
+  if (e) e.preventDefault();
+  const target = document.getElementById('opiniones');
+  if (target) {
+    const headerOffset = 80;
+    const y = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+}
+
 function buyNow(id) {
   const p = PRODUCTS[id];
   let url = (p && p.checkoutUrl) || DEFAULT_CHECKOUT_URL;
@@ -590,9 +610,11 @@ const PRODUCTS = {
     stockPct: 15,
     images: [
       'images/easy/taladro/1.jpg',
-      'images/easy/taladro/2.jpg',
-      'images/easy/taladro/3.jpg',
-      'images/easy/taladro/4.jpg',
+      'https://http2.mlstatic.com/D_Q_NP_974120-MLA119242686180_112026-R.webp',
+      'https://http2.mlstatic.com/D_NQ_NP_2X_669249-MLA119242862768_112026-F.webp',
+      'https://http2.mlstatic.com/D_NQ_NP_2X_968510-MLA87732878253_072025-F.webp',
+      'https://http2.mlstatic.com/D_NQ_NP_2X_602166-MLA87732839435_072025-F.webp',
+      'https://http2.mlstatic.com/D_Q_NP_844686-MLA120947101297_112026-R.webp',
     ],
     checkoutUrl: 'https://cybereasy.shop/checkouts/cn/hWNJkrVmNW9Tg3200fzp8giX/es-ar/information?_r=AQABk_QLKMZOAM0cKIXHuHHeTOk-XlmIPf2jTdSv9DxpeIlLVz2N&preview_theme_id=193614807328',
     description: `
