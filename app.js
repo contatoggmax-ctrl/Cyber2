@@ -116,6 +116,7 @@ function initProductPage() {
 function renderProductPage(p) {
   const container = document.getElementById('product-page-container');
   if (!container) return;
+  const soldPct = Math.min(96, Math.max(55, 100 - (p.stockPct || 35)));
 
   container.innerHTML = `
     <div class="product-page-bg">
@@ -176,19 +177,16 @@ function renderProductPage(p) {
 
             ${p.stock ? `
               <div class="stock-alert" role="status">
-                <p class="stock-alert-label">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
-                  ¡Últimas ${p.stock} unidades disponibles!
-                </p>
-                <div class="stock-bar"><div class="stock-bar-fill" style="width:${p.stockPct || 35}%"></div></div>
+                <div class="stock-alert-header">
+                  <p class="stock-alert-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
+                    ¡Últimas ${p.stock} unidades disponibles!
+                  </p>
+                  <span class="stock-sold-badge">${soldPct}% vendido</span>
+                </div>
+                <div class="stock-bar"><div class="stock-bar-fill" id="stock-bar-fill" style="width:${Math.max(35, soldPct - 30)}%" data-target="${soldPct}%"></div></div>
               </div>
             ` : ''}
-
-            <div class="qty-control" role="group" aria-label="Cantidad">
-              <button type="button" class="qty-btn" onclick="changeQty(-1)" aria-label="Disminuir cantidad">-</button>
-              <output id="qty-display" class="qty-display" aria-live="polite">1</output>
-              <button type="button" class="qty-btn" onclick="changeQty(1)" aria-label="Aumentar cantidad">+</button>
-            </div>
 
             <button class="btn-buy" onclick="buyNow('${p.id}')">
               Comprar ahora
@@ -329,6 +327,13 @@ function renderProductPage(p) {
   `;
 
   initStickyBuy();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const barFill = document.getElementById('stock-bar-fill');
+      if (barFill && barFill.dataset.target) barFill.style.width = barFill.dataset.target;
+    });
+  });
 
   // Fix breadcrumb for desktop
   const sep2 = document.getElementById('bc-sep-2');
