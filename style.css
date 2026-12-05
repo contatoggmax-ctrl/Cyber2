@@ -107,14 +107,42 @@ input { font-family: inherit; }
 }
 @media (min-width: 768px) { .mobile-menu-btn { display: none; } }
 
-.logo-link { flex-shrink: 0; }
+.logo-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
 .logo-link img {
   width: 44px;
   height: 44px;
   object-fit: contain;
 }
+.logo-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+.logo-easy {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+}
+.logo-sub {
+  margin-left: 3px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
 @media (min-width: 768px) {
   .logo-link img { width: 64px; height: 64px; }
+  .logo-easy { font-size: 26px; }
+  .logo-sub { margin-left: 3.5px; font-size: 16.5px; }
 }
 
 /* Search Box */
